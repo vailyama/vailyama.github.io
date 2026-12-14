@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Илья Вальгер - портфолио</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{
+  --bg:#06070a; --panel:#141821; --panel-2:#1a1f2b;
+  --text:#f2f5fb; --muted:#98a1b5; --line:#2a3142;
+  --accent:#ff3b3b; --accent2:#ff8a8a; --accent-dim:#b31d1d;
+  --input-bg:#0b0f16; --input-bg-2:#0e131c; --placeholder:#5b6478;
+  --footer-bg:rgba(10,12,17,.6); --spot-rgb:255,59,59;
+  --shadow:rgba(0,0,0,.6);
+}
+[data-theme="light"]{
+  --bg:#f4f5f8; --panel:#ffffff; --panel-2:#f0f2f6;
+  --text:#12151c; --muted:#5b6478; --line:#d9dee8;
+  --accent:#d62828; --accent2:#b31d1d; --accent-dim:#ffb3b3;
+  --input-bg:#ffffff; --input-bg-2:#f7f8fb; --placeholder:#98a1b5;
+  --footer-bg:rgba(255,255,255,.7); --spot-rgb:214,40,40;
+  --shadow:rgba(20,25,40,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{
+  font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);
+  line-height:1.6;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column;
+  transition:background .35s,color .35s;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#spotlight{
+  position:fixed;width:560px;height:560px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle at 50% 50%, rgba(var(--spot-rgb),.2), transparent 62%);
+  transform:translate(-50%,-50%);transition:opacity .3s;opacity:0;
+}
+body:hover #spotlight{opacity:1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:2;width:100%}
+
+header{
+  position:sticky;top:0;background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:50;
+}
+.nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;letter-spacing:-.5px;font-size:18px;color:var(--text);text-decoration:none;transition:.25s}
+.logo:hover{color:var(--accent2)}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;transition:.25s}
+.nav-links a:hover{color:var(--text);background:var(--panel)}
+.theme-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);cursor:pointer;margin-left:10px;transition:.25s;
+}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+.theme-btn svg{width:18px;height:18px}
+
+.burger{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  width:42px;height:42px;padding:0 9px;border-radius:12px;
+  border:1px solid var(--line);background:var(--panel);cursor:pointer;
+}
+.burger span{display:block;height:2px;width:100%;background:var(--text);border-radius:2px;transition:.25s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.ico-svg{width:20px;height:20px;flex:0 0 20px;display:block}
+
+.hero{padding:80px 0 64px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero-visual{position:relative;aspect-ratio:4/5;min-height:420px}
+.hero-photo-blur{
+  position:absolute;inset:0;background:var(--photo) center/cover no-repeat;
+  filter:blur(36px) saturate(1.35) brightness(.9);opacity:.55;border-radius:50%;transform:scale(1.05);
+  animation:breathe 8s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(1.05);opacity:.55}50%{transform:scale(1.13);opacity:.7}}
+.hero-photo{
+  position:absolute;inset:0;background:var(--photo) center/cover no-repeat;
+  -webkit-mask-image:radial-gradient(ellipse 70% 78% at 50% 48%, #000 55%, transparent 92%);
+          mask-image:radial-gradient(ellipse 70% 78% at 50% 48%, #000 55%, transparent 92%);
+  filter:contrast(1.12) saturate(1.1) brightness(1.03);
+  transition:transform .6s cubic-bezier(.2,.8,.2,1);
+}
+.hero-visual:hover .hero-photo{transform:scale(1.03)}
+.hero h1{font-size:clamp(30px,4.5vw,52px);line-height:1.05;letter-spacing:-1px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+[data-theme="light"] .hero h1{text-shadow:none}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.typed{color:var(--accent2);min-height:1.6em;font-size:18px;margin:16px 0 8px;font-weight:600}
+.typed::after{content:"▌";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p{color:var(--muted);max-width:480px;margin-bottom:28px;font-size:16.5px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 26px;border-radius:12px;border:1px solid var(--accent);
+  background:transparent;color:var(--accent);text-decoration:none;font-weight:700;font-size:15px;
+  cursor:pointer;transition:.25s;position:relative;overflow:hidden;
+}
+.btn::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateY(101%);transition:transform .25s;z-index:-1}
+.btn:hover{color:#fff}
+.btn:hover::before{transform:translateY(0)}
+.btn.solid{background:linear-gradient(135deg,#ff3b3b,#d92626);color:#fff;border-color:transparent;box-shadow:0 12px 34px rgba(255,59,59,.28)}
+[data-theme="light"] .btn.solid{background:linear-gradient(135deg,#e03131,#b31d1d)}
+.btn.solid::before{background:linear-gradient(135deg,#ff5a5a,#ff3b3b)}
+.btn.solid:hover{box-shadow:0 16px 42px rgba(255,59,59,.42)}
+.btn.ghost{border-color:var(--line);color:var(--text);margin-left:12px}
+.btn.ghost:hover{border-color:var(--accent);color:#fff}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+section{padding:72px 0}
+section + section{padding-top:0}
+h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.5px;margin-bottom:36px}
+h2 span{color:var(--accent)}
+.lead{color:var(--muted);max-width:760px;margin-top:-18px;margin-bottom:36px;font-size:16px}
+
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s,background .35s;
+  position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-6px);border-color:var(--accent);background:var(--panel-2);box-shadow:0 24px 60px rgba(var(--spot-rgb),.16)}
+.card h3{font-size:18px;margin-bottom:8px;color:var(--text);display:flex;align-items:center;gap:10px}
+.card h3 .ico-svg{color:var(--accent)}
+.card p{color:var(--muted);font-size:14.5px}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;transition:.35s}
+.service:hover{border-color:var(--accent);transform:translateY(-4px)}
+.service .num{font-size:14px;font-weight:800;color:var(--accent);letter-spacing:2px;margin-bottom:12px;display:inline-flex;align-items:center;gap:8px}
+.service .num::before{content:"";width:22px;height:2px;background:var(--accent);display:inline-block}
+.service h3{font-size:18px;margin-bottom:10px}
+.service p{color:var(--muted);font-size:14.5px}
+.service ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+.service li{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.service li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);flex:0 0 8px;transform:rotate(45deg)}
+
+.case{cursor:pointer;padding:0;overflow:hidden}
+.case .thumb{aspect-ratio:16/10;background:#0c1018 center/cover no-repeat;position:relative;overflow:hidden}
+.case .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.case:hover .thumb img{transform:scale(1.07)}
+.case .body{padding:20px 22px 24px}
+.case .meta{font-size:12px;color:var(--accent2);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;font-weight:700}
+.case .body h3{font-size:17px;margin-bottom:6px}
+.case .body p{font-size:14px;color:var(--muted)}
+.case .more{font-size:13px;color:var(--accent);margin-top:12px;display:inline-block;opacity:0;transform:translateX(-6px);transition:.3s;font-weight:700}
+.case:hover .more{opacity:1;transform:none}
+
+.sites{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.site{display:grid;grid-template-columns:180px 1fr;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;transition:.35s;align-items:center}
+.site:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 20px 50px rgba(var(--spot-rgb),.14)}
+.site .preview{aspect-ratio:16/10;border-radius:12px;background:#0c1018 center/cover no-repeat;border:1px solid var(--line);overflow:hidden}
+.site .preview img{width:100%;height:100%;object-fit:cover;display:block}
+.site .meta{font-size:12px;color:var(--accent2);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:4px}
+.site h3{font-size:17px;margin-bottom:6px}
+.site p{font-size:14px;color:var(--muted);margin-bottom:12px}
+.site .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.site .tags span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.site .link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:none;transition:.25s}
+.site .link:hover{color:var(--accent2);gap:12px}
+.site .link .ico-svg{width:16px;height:16px}
+
+.project{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:32px;position:relative;overflow:hidden}
+.project::before{content:"";position:absolute;top:-80px;right:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(var(--spot-rgb),.18),transparent 70%);pointer-events:none}
+.project-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start;margin-bottom:24px;position:relative}
+.project-badge{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.project-badge .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);position:relative}
+.project-badge .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--accent);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
+.project h3{font-size:24px;margin-bottom:8px}
+.project p{color:var(--muted);max-width:620px;font-size:15px}
+.project-status{font-size:13px;color:var(--muted);text-align:right;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.project-status b{color:var(--text);font-size:15px}
+.progress{height:10px;border-radius:999px;background:var(--input-bg);border:1px solid var(--line);overflow:hidden;margin-bottom:16px;position:relative}
+.progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ff8a8a,#ff3b3b);box-shadow:0 0 18px rgba(255,59,59,.5);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.progress-labels{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:28px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stage{background:var(--input-bg);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.3s}
+.stage.done{border-color:var(--accent);background:rgba(var(--spot-rgb),.06)}
+.stage.active{border-color:var(--accent);background:rgba(var(--spot-rgb),.1)}
+.stage .stage-name{font-size:13px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.stage .stage-name .ico-svg{width:16px;height:16px;color:var(--accent)}
+.stage small{font-size:12px;color:var(--muted)}
+
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px 26px 24px;overflow:hidden;transition:.35s}
+.step:hover{border-color:var(--accent);transform:translateY(-4px);background:var(--panel-2)}
+.step::before{content:attr(data-n);position:absolute;top:12px;right:20px;font-size:64px;font-weight:800;line-height:1;letter-spacing:-4px;color:rgba(var(--spot-rgb),.14);pointer-events:none}
+.step h3{font-size:17px;margin-bottom:6px;position:relative}
+.step p{color:var(--muted);font-size:14px;position:relative}
+
+#contact{padding-bottom:96px}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.contact-item{display:flex;align-items:center;gap:14px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text);transition:.3s}
+.contact-item:hover{border-color:var(--accent);transform:translateY(-4px);background:var(--panel-2);box-shadow:0 18px 44px rgba(var(--spot-rgb),.18)}
+.contact-item .ico{width:42px;height:42px;flex:0 0 42px;border-radius:10px;background:rgba(var(--spot-rgb),.16);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.contact-item small{display:block;color:var(--muted);font-size:12px}
+.contact-item b{font-size:14px;word-break:break-word}
+
+footer{margin-top:0;padding:56px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;position:relative;z-index:2;text-align:center;background:var(--footer-bg)}
+.footer-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.footer-logo{font-weight:800;letter-spacing:-.5px;font-size:16px;color:var(--text);text-decoration:none;transition:.25s}
+.footer-logo:hover{color:var(--accent2)}
+.footer-logo span{color:var(--accent)}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.footer-links a{color:var(--muted);text-decoration:none;transition:.25s;font-weight:500}
+.footer-links a:hover{color:var(--accent2)}
+
+.overlay{position:fixed;inset:0;background:rgba(3,4,7,.92);backdrop-filter:blur(14px);z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.overlay.open{opacity:1;visibility:visible}
+.overlay-inner{position:relative;width:min(1000px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:36px;transform:scale(.94) translateY(20px);transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 40px 100px var(--shadow)}
+.overlay.open .overlay-inner{transform:none}
+.overlay-inner img{width:100%;border-radius:14px;margin:20px 0;border:1px solid var(--line)}
+.overlay-close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:22px;cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center;z-index:5}
+.overlay-close:hover{background:var(--accent);color:#fff;transform:rotate(90deg)}
+.overlay-inner h3{font-size:26px;margin-bottom:8px;padding-right:56px}
+.overlay-inner .meta{color:var(--accent2);font-size:13px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+.overlay-inner p{color:var(--muted);margin-top:12px}
+
+@media(max-width:900px){
+  .contact-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  section{padding:48px 0}
+  section + section{padding-top:0}
+  .g3,.g2,.services,.sites,.steps{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr;padding:48px 0 32px;gap:28px}
+  .hero-visual{min-height:320px}
+  .hero h1{font-size:clamp(26px,7vw,36px)}
+  .hero p{font-size:15px}
+  .typed{font-size:16px}
+  .btn{padding:14px 22px;min-height:48px}
+  h2{font-size:clamp(22px,6vw,30px);margin-bottom:24px}
+  .lead{font-size:15px;margin-bottom:28px}
+  .card{padding:20px}
+  .service{padding:22px}
+  .site{padding:16px;grid-template-columns:1fr}
+  .project{padding:22px}
+  .step{padding:22px 20px 20px}
+  .contact-item{padding:16px}
+  .stages{grid-template-columns:repeat(2,1fr)}
+  .progress-labels{display:none}
+}
+@media(max-width:640px){
+  .burger{display:flex}
+  .nav-links{
+    position:fixed;top:64px;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:4px;
+    background:var(--panel);border-bottom:1px solid var(--line);
+    padding:12px 16px 16px;
+    transform:translateY(-120%);opacity:0;visibility:hidden;
+    transition:transform .3s,opacity .3s,visibility .3s;z-index:40;
+  }
+  .nav-links.open{transform:none;opacity:1;visibility:visible}
+  .nav-links a{display:block;padding:12px 10px;font-size:15px}
+  .theme-btn{margin-left:0;margin-top:8px;align-self:flex-start}
+}
+@media(max-width:560px){
+  .nav{height:56px}
+  .logo{font-size:16px}
+  .theme-btn{width:38px;height:38px}
+  .hero-visual{min-height:280px}
+  .stages{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-links{gap:14px;font-size:13px}
+  .overlay{padding:12px}
+  .overlay-inner{padding:24px 20px}
+  .overlay-close{top:12px;right:12px;width:40px;height:40px}
+  .overlay-inner h3{font-size:22px;padding-right:48px}
+  .btn{width:100%;margin-left:0}
+  .btn.ghost{margin-left:0;margin-top:10px}
+}
+@media(max-width:380px){
+  .hero h1{font-size:26px}
+}
+</style>
+</head>
+<body id="top" style="--photo:url('img/me.jpg')">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 3.5 2.9 10.8c-1 .4-1 1.8.1 2.1l4.6 1.4 1.7 5.4c.3.9 1.4 1.1 2 .4l2.6-2.7 4.7 3.4c.8.6 1.9.1 2.1-.9l3-14.6c.2-1.1-.9-2-2.1-1.8ZM8.6 13.9l9.6-6.1-7.4 7.6-.5 3.2-1.7-4.7Z"/></symbol>
+  <symbol id="i-vk" viewBox="0 0 24 24"><path fill="currentColor" d="M12.8 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.9v4.4c1.7-.2 3.4-2 4-4.4h2.9c-.5 2.9-2.3 4.7-3.6 5.5 1.3.6 3.4 2.2 4.2 5.2h-3.2c-.6-1.9-2.1-3.4-4.1-3.6v3.6h-.6Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-11Zm2.2.3 6.2 5.1a1 1 0 0 0 1.2 0l6.2-5.1H5.2ZM19 8.2l-5.6 4.6a3 3 0 0 1-2.8 0L5 8.2v9.3c0 .3.2.5.5.5h13c.3 0 .5-.2.5-.5V8.2Z"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 9h-3.1a15 15 0 0 0-1.2-5.1A8 8 0 0 1 18.9 11ZM12 4.2c.9 1.2 1.7 3.2 1.9 5.8h-3.8c.2-2.6 1-4.6 1.9-5.8ZM4.2 13h3.1c.2 1.9.6 3.6 1.2 5.1A8 8 0 0 1 4.2 13Zm3.1-2H4.2a8 8 0 0 1 4.3-5.1A15 15 0 0 0 7.3 11ZM12 19.8c-.9-1.2-1.7-3.2-1.9-5.8h3.8c-.2 2.6-1 4.6-1.9 5.8ZM15.8 13h-7.6c.2-2.6.9-4.4 1.7-5.6h4.2c.8 1.2 1.5 3 1.7 5.6Zm.9 5.1c.6-1.5 1-3.2 1.2-5.1h3.1a8 8 0 0 1-4.3 5.1Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7 9.5 16.2Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.6V6h-2v7.4l5 3 1-1.7-4-2.1Z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path fill="currentColor" d="M8.6 7.4 3 12l5.6 4.6 1.3-1.5L5.9 12l4-3.1-1.3-1.5Zm6.8 0-1.3 1.5 4 3.1-4 3.1 1.3 1.5L21 12l-5.6-4.6Z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path fill="currentColor" d="M3 17.2V21h3.8L18.9 9.9l-3.8-3.8L3 17.2Zm17.7-10.7a1 1 0 0 0 0-1.4l-1.8-1.8a1 1 0 0 0-1.4 0l-1.5 1.5 3.8 3.8 1-1.1Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path fill="currentColor" d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-13h1V1h-2v3h1Zm0 17h1v3h-2v-3h1ZM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1Zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1ZM3 11h3v2H3v-2Zm15 0h3v2h-3v-2ZM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1-1.4-1.4ZM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1-1.4-1.4Z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
+</svg>
+
+<div id="spotlight"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">ИЛЬЯ<span>.</span>ВАЛЬГЕР</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">Обо мне</a>
+      <a href="#services">Чем занимаюсь</a>
+      <a href="#sites">Мои сайты</a>
+      <a href="#cases">Кейсы</a>
+      <a href="#project">Сейчас</a>
+      <a href="#contact">Контакты</a>
+      <button class="theme-btn" id="themeBtn" title="Сменить тему" aria-label="Сменить тему">
+        <svg id="themeIcon"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div class="hero-visual reveal">
+    <div class="hero-photo-blur"></div>
+    <div class="hero-photo" id="heroPhoto"></div>
+  </div>
+  <div class="reveal">
+    <h1>Привет, я <em>Илья</em>.<br>Делаю интерфейсы,<br>которые работают.</h1>
+    <div class="typed" id="typed"></div>
+    <p>UI/UX-дизайнер и фронтенд-разработчик. Превращаю идеи в понятные экраны и быстрые сайты - от прототипа до продакшена.</p>
+    <a class="btn solid" href="#sites">Мои сайты</a>
+    <a class="btn ghost" href="#contact">Связаться</a>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <h2 class="reveal">Обо <span>мне</span></h2>
+  <p class="lead reveal">Меня зовут Илья Вальгер. Уже 4 года я проектирую и собираю сайты: от небольших лендингов и визиток до интернет-магазинов и внутренних панелей. Люблю, когда интерфейс понятен с первого взгляда, а сайт открывается быстро и не бесит на телефоне.</p>
+  <div class="grid g3">
+    <div class="card reveal"><h3><svg class="ico-svg"><use href="#i-pen"/></svg>Дизайн с нуля</h3><p>Собираю структуру, прототип и визуал в Figma. Не просто «красиво», а по сценариям пользователя.</p></div>
+    <div class="card reveal"><h3><svg class="ico-svg"><use href="#i-code"/></svg>Вёрстка и код</h3><p>Пишу адаптивный HTML/CSS/JS, подключаю анимации, формы и аналитику. Сайт реально работает, а не только выглядит.</p></div>
+    <div class="card reveal"><h3><svg class="ico-svg"><use href="#i-check"/></svg>Запуск и поддержка</h3><p>Заливаю на хостинг, подключаю домен и почту, остаюсь на связи после сдачи и вношу правки.</p></div>
+  </div>
+</section>
+
+<section id="services" class="wrap">
+  <h2 class="reveal">Чем я <span>занимаюсь</span></h2>
+  <p class="lead reveal">Беру проекты под ключ: от идеи и структуры до готового сайта в интернете. Ниже - три направления, с которыми ко мне чаще всего приходят.</p>
+  <div class="services">
+    <div class="service reveal">
+      <div class="num">01</div>
+      <h3>Лендинги и сайты-визитки</h3>
+      <p>Одностраничники для услуг, курсов, мастеров и небольших компаний. Собираю оффер, структуру блоков и форму заявки, которая реально приносит обращения.</p>
+      <ul><li>Адаптив под телефон</li><li>Форма заявки на почту / в Telegram</li><li>Подключение домена и хостинга</li></ul>
+    </div>
+    <div class="service reveal">
+      <div class="num">02</div>
+      <h3>Интернет-магазины и каталоги</h3>
+      <p>Витрины с карточками товаров, фильтрами и корзиной. Подключаю оплату и уведомления, чтобы заказы не терялись.</p>
+      <ul><li>Каталог и карточки товаров</li><li>Корзина и оформление заказа</li><li>Интеграция с оплатой и доставкой</li></ul>
+    </div>
+    <div class="service reveal">
+      <div class="num">03</div>
+      <h3>Интерфейсы и панели</h3>
+      <p>Дашборды, личные кабинеты и внутренние инструменты: таблицы, фильтры, графики, роли пользователей.</p>
+      <ul><li>Прототип и дизайн-система</li><li>Адаптивная вёрстка</li><li>Интеграция с API и данными</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="sites" class="wrap">
+  <h2 class="reveal">Мои <span>сайты</span></h2>
+  <p class="lead reveal">Реальные проекты, которые я сделал и запустил. Можно открыть и посмотреть вживую.</p>
+  <div class="sites">
+    <article class="site reveal">
+      <div class="preview"><img src="img/site1.jpg" alt="Сайт 1" onerror="this.style.opacity=0"></div>
+      <div>
+        <div class="meta">Лендинг · Услуги</div>
+        <h3>Сайт для студии ремонта</h3>
+        <p>Одностраничник с расчётом стоимости, галереей работ и формой заявки. Запущен на своём домене, заявки приходят в Telegram.</p>
+        <div class="tags"><span>HTML/CSS</span><span>JS</span><span>Адаптив</span></div>
+        <a class="link" href="https://vailyama.github.io/remont-studio/" target="_blank" rel="noopener"><svg class="ico-svg"><use href="#i-web"/></svg>Открыть сайт</a>
+      </div>
+    </article>
+    <article class="site reveal">
+      <div class="preview"><img src="img/site2.jpg" alt="Сайт 2" onerror="this.style.opacity=0"></div>
+      <div>
+        <div class="meta">Каталог · Товары</div>
+        <h3>Витрина мебельной мастерской</h3>
+        <p>Каталог с категориями, карточками товаров и корзиной. Подключена форма заказа и уведомления на почту.</p>
+        <div class="tags"><span>Каталог</span><span>Корзина</span><span>PHP</span></div>
+        <a class="link" href="https://vailyama.github.io/mebel-shop/" target="_blank" rel="noopener"><svg class="ico-svg"><use href="#i-web"/></svg>Открыть сайт</a>
+      </div>
+    </article>
+    <article class="site reveal">
+      <div class="preview"><img src="img/site3.jpg" alt="Сайт 3" onerror="this.style.opacity=0"></div>
+      <div>
+        <div class="meta">Визитка · Бренд</div>
+        <h3>Сайт архитектурного бюро</h3>
+        <p>Крупные превью проектов, минимум текста, плавные анимации появления. Сделан упор на портфолио и контакты.</p>
+        <div class="tags"><span>Дизайн</span><span>Анимации</span><span>SEO</span></div>
+        <a class="link" href="https://vailyama.github.io/arch-bureau/" target="_blank" rel="noopener"><svg class="ico-svg"><use href="#i-web"/></svg>Открыть сайт</a>
+      </div>
+    </article>
+    <article class="site reveal">
+      <div class="preview"><img src="img/site4.jpg" alt="Сайт 4" onerror="this.style.opacity=0"></div>
+      <div>
+        <div class="meta">Панель · SaaS</div>
+        <h3>Дашборд для сервиса доставки</h3>
+        <p>Внутренняя панель с метриками, фильтрами и графиками. Модульная сетка и быстрые отчёты.</p>
+        <div class="tags"><span>UI/UX</span><span>Figma</span><span>JS</span></div>
+        <a class="link" href="https://vailyama.github.io/delivery-dashboard/" target="_blank" rel="noopener"><svg class="ico-svg"><use href="#i-web"/></svg>Открыть сайт</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="cases" class="wrap">
+  <h2 class="reveal">Избранные <span>кейсы</span></h2>
+  <p class="lead reveal">Кейсы - это задачи, которые я решал для клиентов: что было, что сделал и какой результат получил. Нажми на карточку, чтобы открыть подробнее.</p>
+  <div class="grid g2" id="casesGrid"></div>
+</section>
+
+<section id="project" class="wrap">
+  <h2 class="reveal">Сейчас <span>работаю</span></h2>
+  <div class="project reveal">
+    <div class="project-top">
+      <div>
+        <div class="project-badge"><span class="dot"></span>В работе</div>
+        <h3>Новый сайт-портфолио для фотографа</h3>
+        <p>Собираю галерею с полноэкранными фото, плавными переходами и формой бронирования съёмки. Сейчас идёт вёрстка и подключение формы.</p>
+      </div>
+      <div class="project-status">
+        <span>Прогресс</span>
+        <b id="progressPercent">0%</b>
+        <span>Осталось ~1 неделя</span>
+      </div>
+    </div>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-labels"><span>Старт</span><span>Прототип</span><span>Дизайн</span><span>Вёрстка</span><span>Запуск</span></div>
+    <div class="stages">
+      <div class="stage done"><div class="stage-name"><svg class="ico-svg"><use href="#i-check"/></svg>Брифинг</div><small>Цели и структура</small></div>
+      <div class="stage done"><div class="stage-name"><svg class="ico-svg"><use href="#i-check"/></svg>Дизайн</div><small>Макеты в Figma</small></div>
+      <div class="stage active"><div class="stage-name"><svg class="ico-svg"><use href="#i-clock"/></svg>Вёрстка</div><small>HTML/CSS/JS</small></div>
+      <div class="stage"><div class="stage-name"><svg class="ico-svg"><use href="#i-clock"/></svg>Запуск</div><small>Хостинг и домен</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="wrap">
+  <h2 class="reveal">Как я <span>работаю</span></h2>
+  <div class="steps">
+    <div class="step reveal" data-n="01"><h3>Брифинг</h3><p>Созвон или переписка: цели, аудитория, ограничения.</p></div>
+    <div class="step reveal" data-n="02"><h3>Прототип</h3><p>Структура и сценарии до визуала - на бумаге или в Figma.</p></div>
+    <div class="step reveal" data-n="03"><h3>Дизайн</h3><p>Визуал, компоненты, адаптив под мобильные.</p></div>
+    <div class="step reveal" data-n="04"><h3>Передача</h3><p>Макеты, гайд, правки в рамках ТЗ, поддержка после сдачи.</p></div>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <h2 class="reveal">Связь <span>со мной</span></h2>
+  <div class="contact-grid reveal">
+    <a class="contact-item" href="https://t.me/qxifa" target="_blank" rel="noopener">
+      <div class="ico"><svg class="ico-svg"><use href="#i-tg"/></svg></div>
+      <div><small>Telegram</small><b>@qxifa</b></div>
+    </a>
+    <a class="contact-item" href="https://vk.com/pythn" target="_blank" rel="noopener">
+      <div class="ico"><svg class="ico-svg"><use href="#i-vk"/></svg></div>
+      <div><small>ВКонтакте</small><b>vk.com/pythn</b></div>
+    </a>
+    <a class="contact-item" href="mailto:valgerilya123a@mail.ru">
+      <div class="ico"><svg class="ico-svg"><use href="#i-mail"/></svg></div>
+      <div><small>Email</small><b>valgerilya123a@mail.ru</b></div>
+    </a>
+    <a class="contact-item" href="https://spthelp.ru" target="_blank" rel="noopener">
+      <div class="ico"><svg class="ico-svg"><use href="#i-web"/></svg></div>
+      <div><small>Сайт</small><b>spthelp.ru</b></div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <a class="footer-logo" href="#top">ИЛЬЯ<span>.</span>ВАЛЬГЕР</a>
+    <div>© 2026 Портфолио</div>
+    <div class="footer-links">
+      <a href="https://spthelp.ru" target="_blank" rel="noopener">Сайт</a>
+      <a href="https://t.me/qxifa" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://vk.com/pythn" target="_blank" rel="noopener">ВКонтакте</a>
+      <a href="mailto:valgerilya123a@mail.ru">Email</a>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="overlay-inner">
+    <button class="overlay-close" id="overlayClose" aria-label="Закрыть">✕</button>
+    <div id="overlayContent"></div>
+  </div>
+</div>
+
+<script>
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+const themeIcon = document.getElementById('themeIcon');
+function applyTheme(t){
+  root.setAttribute('data-theme', t);
+  themeIcon.innerHTML = `<use href="#i-${t === 'dark' ? 'sun' : 'moon'}"/>`;
+  localStorage.setItem('theme', t);
+}
+applyTheme(localStorage.getItem('theme') || 'dark');
+themeBtn.addEventListener('click', () => {
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+if (burger && navLinks) {
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
+const CASES = [
+  {meta:"SaaS · Дашборд", title:"Панель аналитики для доставки",
+   short:"Снизил время поиска метрики на 40%.", img:"img/case1.jpg",
+   full:"Задача: снизить время нахождения нужной метрики. Решение: модульная сетка и фильтры. Результат: −40% времени на отчёт, +12% к ежедневной активности."},
+  {meta:"E-commerce · Лендинг", title:"Посадочная для курса по фото",
+   short:"Конверсия 8,2%.", img:"img/case2.jpg",
+   full:"Задача: поднять заявки. Решение: чёткий оффер и социальные доказательства. Результат: конверсия 8,2% при 3 200 визитах."},
+  {meta:"Mobile · Приложение", title:"Онбординг фитнес-трекера",
+   short:"+18% дошедших до цели.", img:"img/case3.jpg",
+   full:"Задача: снизить отток на 3-м экране. Решение: прогресс-бар и микроанимации. Результат: +18% дошедших до цели."},
+  {meta:"Бренд · Сайт-визитка", title:"Сайт для архитектурного бюро",
+   short:"Среднее время на сайте 2:40.", img:"img/case4.jpg",
+   full:"Задача: показать проекты без перегруза. Решение: крупные превью и минимум текста. Результат: среднее время 2:40, +30% к заявкам."}
+];
+const grid = document.getElementById('casesGrid');
+CASES.forEach((c, i) => {
+  const el = document.createElement('article');
+  el.className = 'card case reveal';
+  el.dataset.i = i;
+  el.innerHTML = `
+    <div class="thumb"><img src="${c.img}" alt="${c.title}" onerror="this.style.opacity=0"></div>
+    <div class="body">
+      <div class="meta">${c.meta}</div>
+      <h3>${c.title}</h3>
+      <p>${c.short}</p>
+      <span class="more">Открыть кейс →</span>
+    </div>`;
+  grid.appendChild(el);
+});
+const overlay = document.getElementById('overlay');
+const overlayContent = document.getElementById('overlayContent');
+document.addEventListener('click', e => {
+  const card = e.target.closest('.case');
+  if (card) {
+    const c = CASES[card.dataset.i];
+    overlayContent.innerHTML = `
+      <div class="meta">${c.meta}</div>
+      <h3>${c.title}</h3>
+      <img src="${c.img}" alt="${c.title}" onerror="this.style.display='none'">
+      <p>${c.full}</p>`;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  if (e.target.id === 'overlayClose' || e.target === overlay) {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+});
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+}, {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const phrases = ["UI/UX-дизайнер","Фронтенд-разработчик","Делаю сайты под ключ"];
+const typed = document.getElementById('typed');
+let pi = 0, ci = 0, deleting = false;
+function type(){
+  const cur = phrases[pi];
+  typed.textContent = cur.slice(0, ci);
+  if (!deleting) {
+    if (ci < cur.length) { ci++; setTimeout(type, 70); }
+    else { deleting = true; setTimeout(type, 1400); }
+  } else {
+    if (ci > 0) { ci--; setTimeout(type, 35); }
+    else { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(type, 300); }
+  }
+}
+type();
+
+const spot = document.getElementById('spotlight');
+document.addEventListener('mousemove', e => {
+  spot.style.left = e.clientX + 'px';
+  spot.style.top = e.clientY + 'px';
+  const hp = document.getElementById('heroPhoto');
+  const px = (e.clientX / innerWidth - .5) * 14;
+  const py = (e.clientY / innerHeight - .5) * 14;
+  hp.style.transform = `translate(${px}px, ${py}px)`;
+});
+document.querySelector('.hero-visual').addEventListener('mouseleave', () => {
+  document.getElementById('heroPhoto').style.transform = 'none';
+});
+
+const progressFill = document.getElementById('progressFill');
+const progressPercent = document.getElementById('progressPercent');
+const targetPercent = 68;
+const progressObserver = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      progressFill.style.width = targetPercent + '%';
+      let cur = 0;
+      const tick = setInterval(() => {
+        cur++;
+        progressPercent.textContent = cur + '%';
+        if (cur >= targetPercent) clearInterval(tick);
+      }, 22);
+      progressObserver.unobserve(en.target);
+    }
+  });
+}, {threshold:.4});
+progressObserver.observe(document.getElementById('project'));
+</script>
+</body>
+</html>
